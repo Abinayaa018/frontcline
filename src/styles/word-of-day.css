@@ -1,0 +1,268 @@
+.word-of-day-container {
+  background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 40px;
+  color: white;
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.word-of-day-container.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+}
+
+.word-of-day-container.loading p {
+  font-size: 16px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.word-of-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.word-of-day-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.btn-refresh {
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.btn-refresh:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: rotate(180deg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.word-of-day-card {
+  perspective: 1000px;
+  width: 100%;
+  height: 220px;
+  margin-bottom: 28px;
+  cursor: pointer;
+}
+
+.word-of-day-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.word-of-day-card.flipped .word-of-day-inner {
+  transform: rotateY(180deg);
+}
+
+.word-of-day-front,
+.word-of-day-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+}
+
+.word-of-day-back {
+  transform: rotateY(180deg);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.word-label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.word-text {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  word-break: break-word;
+  letter-spacing: -1px;
+}
+
+.word-pronunciation {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-top: 14px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.word-of-day-details {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.detail-item {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.detail-content {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.96);
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+  font-weight: 500;
+}
+
+.category-badge,
+.difficulty-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.difficulty-badge {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.difficulty-easy {
+  background: rgba(16, 185, 129, 0.35);
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.difficulty-medium {
+  background: rgba(245, 158, 11, 0.35);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.difficulty-hard {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.word-of-day-hint {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+  margin: 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .word-of-day-container {
+    padding: 24px;
+  }
+
+  .word-of-day-header h3 {
+    font-size: 20px;
+  }
+
+  .word-of-day-card {
+    height: 180px;
+  }
+
+  .word-text {
+    font-size: 38px;
+  }
+
+  .word-of-day-details {
+    padding: 18px;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .word-of-day-container {
+    padding: 18px;
+    margin-bottom: 30px;
+  }
+
+  .word-of-day-header h3 {
+    font-size: 18px;
+  }
+
+  .word-of-day-card {
+    height: 160px;
+  }
+
+  .word-text {
+    font-size: 30px;
+  }
+
+  .btn-refresh {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .word-of-day-details {
+    padding: 16px;
+  }
+}
